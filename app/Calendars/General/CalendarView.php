@@ -41,7 +41,7 @@ class CalendarView{
         $toDay = $this->carbon->copy()->format("Y-m-d");
 
         if($day->everyDay() != '' && $day->everyDay() < date('Y-m-d')){
-              $html[] = '<td class="calendar-td" style="background-color:#d3d3d3;">';
+              $html[] = '<td class="calendar-td past-day '.$day->getClassName().'">';
           }else{
               $html[] = '<td class="calendar-td '.$day->getClassName().'">';
           }

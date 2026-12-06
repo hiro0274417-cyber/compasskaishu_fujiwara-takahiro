@@ -1,8 +1,14 @@
+
 <x-sidebar>
-<div class="w-75 m-auto">
-  <div class="w-100">
-    <p>{{ $calendar->getTitle() }}</p>
-    <p>{!! $calendar->render() !!}</p>
+  <div class="school-reserve-page">
+    <div class="school-reserve-card">
+      <p class="school-reserve-title">
+        {{ $calendar->getTitle() }}
+      </p>
+
+      <div class="school-reserve-calendar school-confirm-calendar">
+        {!! $calendar->render() !!}
+      </div>
+    </div>
   </div>
-</div>
 </x-sidebar>

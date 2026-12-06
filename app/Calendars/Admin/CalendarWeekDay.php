@@ -23,26 +23,34 @@ class CalendarWeekDay{
     return $this->carbon->format("Y-m-d");
   }
 
-  function dayPartCounts($ymd){
-    $html = [];
-    $one_part = ReserveSettings::with('users')->where('setting_reserve', $ymd)->where('setting_part', '1')->first();
-    $two_part = ReserveSettings::with('users')->where('setting_reserve', $ymd)->where('setting_part', '2')->first();
-    $three_part = ReserveSettings::with('users')->where('setting_reserve', $ymd)->where('setting_part', '3')->first();
 
-    $html[] = '<div class="text-left">';
-    if($one_part){
-      $html[] = '<p class="day_part m-0 pt-1"><a href="'.route('calendar.admin.detail', ['date' => $ymd, 'part' => 1]).'">1部 '.$one_part->users->count().'人</a></p>';
-    }
-    if($two_part){
-      $html[] = '<p class="day_part m-0 pt-1"><a href="'.route('calendar.admin.detail', ['date' => $ymd, 'part' => 2]).'">2部 '.$two_part->users->count().'人</a></p>';
-    }
-    if($three_part){
-      $html[] = '<p class="day_part m-0 pt-1"><a href="'.route('calendar.admin.detail', ['date' => $ymd, 'part' => 3]).'">3部 '.$three_part->users->count().'人</a></p>';
-    }
-    $html[] = '</div>';
+function dayPartCounts($ymd){
+  $html = [];
 
-    return implode("", $html);
+  $html[] = '<div class="confirm-parts">';
+
+  for($part = 1; $part <= 3; $part++){
+
+    $reserve = ReserveSettings::with('users')
+      ->where('setting_reserve', $ymd)
+      ->where('setting_part', $part)
+      ->first();
+
+    $count = $reserve ? $reserve->users->count() : 0;
+
+    $html[] = '<p class="confirm-part">';
+    $html[] = '<a href="'.route('calendar.admin.detail', [
+      'date' => $ymd,
+      'part' => $part
+    ]).'">'.$part.'部</a>';
+    $html[] = '<span>'.$count.'</span>';
+    $html[] = '</p>';
   }
+
+  $html[] = '</div>';
+
+  return implode("", $html);
+}
 
 
   function onePartFrame($day){

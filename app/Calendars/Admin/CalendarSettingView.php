@@ -18,7 +18,7 @@ class CalendarSettingView{
     $html = [];
     $html[] = '<div class="calendar text-center">';
     $html[] = '<p class="mb-3">'.$this->getTitle().'</p>';
-    $html[] = '<table class="table m-auto border adjust-table">';
+    $html[] = '<table class="table m-auto border adjust-table" style="height: 65vh;">';
     $html[] = '<thead>';
     $html[] = '<tr>';
     $html[] = '<th class="border">月</th>';
@@ -46,7 +46,7 @@ class CalendarSettingView{
           $html[] = '<td class="border '.$day->getClassName().'">';
         }
         $html[] = $day->render();
-        $html[] = '<div class="adjust-area" style="margin-top:-4px;">';
+        $html[] = '<div class="adjust-area">';
         if($day->everyDay()){
           if($startDay <= $day->everyDay() && $toDay >= $day->everyDay()){
             $html[] = '<p class="d-flex m-0 p-0">1部<input class="w-25" style="height:16px;" name="reserve_day['.$day->everyDay().'][1]" type="text" form="reserveSetting" value="'.$day->onePartFrame($day->everyDay()).'" disabled></p>';

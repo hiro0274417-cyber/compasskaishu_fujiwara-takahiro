@@ -1,18 +1,21 @@
-<x-sidebar>
-<div class="vh-100 pt-5" style="background:#ECF1F6;">
-  <div class="border w-75 m-auto pt-5 pb-5" style="border-radius:5px; background:#FFF;">
-    <div class="w-75 m-auto border" style="border-radius:5px;">
 
-      <p class="text-center">{{ $calendar->getTitle() }}</p>
-      <div class="">
-        {!! $calendar->render() !!}
-      </div>
+<x-sidebar>
+<div class="school-reserve-page">
+  <div class="school-reserve-card">
+    <p class="school-reserve-title">
+      {{ $calendar->getTitle() }}
+    </p>
+
+    <div class="school-reserve-calendar">
+      {!! $calendar->render() !!}
     </div>
-    <div class="text-right w-75 m-auto">
-      <input type="submit" class="btn btn-primary" value="予約する" form="reserveParts">
+
+    <div class="school-reserve-button">
+      <input type="submit" class="btn btn-primary btn-sm" value="予約する" form="reserveParts">
     </div>
   </div>
 </div>
+
 <!-- キャンセル確認モーダル -->
 <div id="cancelReserveModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
     <div style="background:white; padding:25px; border-radius:8px; width:90%; max-width:400px;">

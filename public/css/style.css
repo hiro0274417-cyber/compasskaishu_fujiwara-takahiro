@@ -25,22 +25,50 @@ li {
 
 /* サイドバー */
 .sidebar {
-  width: 130px;
-  min-width: 130px;
+  width: 160px;
+  min-width: 160px;
   height: 100vh;
   background-color: #03AAD2;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  font-size: 15px;
   font-weight: bold;
-  font-size: 12px;
-  padding-top: 20px;
   white-space: nowrap;
+}
+
+/* メニュー間隔 */
+.sidebar p {
+  margin: 0;
+}
+
+/* アイコンと文字 */
+.sidebar p a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 2px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+/* アイコン */
+.sidebar p a img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* ホバー時 */
+.sidebar p a:hover {
+  color: #FFF;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .main-container {
   width: 100%;
-}
-
-.sidebar p a {
-  color: #FFF;
 }
 
 /* トップページ */
@@ -76,31 +104,94 @@ li {
   font-size: 12px;
 }
 
+/* カレンダー全体 */
+.calendar-card-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.calendar-card-body .calendar {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-top: 20px;
+}
+
+/* 年月タイトル */
+.calendar-card-body .calendar>p {
+  flex-shrink: 0;
+  margin: 0 0 0px !important;
+  line-height: 24px;
+}
+
+/* 表全体：週数に応じて高さを配分 */
 .adjust-table {
   width: 95% !important;
+  height: 100%;
+  min-height: 0;
+  table-layout: fixed;
+  font-size: 12px;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 曜日 */
+.adjust-table thead {
+  height: 46px;
+}
+
+.adjust-table th {
+  vertical-align: middle !important;
+  padding: 4px !important;
+}
+
+/* 日付のマス */
+.adjust-table td {
+  height: auto;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  text-align: center;
+}
+
+/* 日付 */
+.adjust-table .day {
+  position: static;
+  margin: 0 0 5px !important;
+  padding: 0;
+  line-height: 18px;
+}
+
+/* 1部・2部・3部 */
+.adjust-table .adjust-area {
+  margin: 0 !important;
+  transform: none;
+}
+
+.adjust-table .adjust-area p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 20px;
+}
+
+/* 入力欄 */
+.adjust-table .adjust-area input {
+  width: 36px !important;
+  height: 18px !important;
+  border: 1px solid #D3D3D3;
+  padding: 0 2px;
   font-size: 12px;
 }
 
-.adjust-table td {
-  padding: 0 !important;
-  height: 93px;
-}
-
-.adjust-table .day {
-  position: relative;
-  top: 10px;
-}
-
-.adjust-area p {
-  justify-content: space-around;
-}
-
+/* 登録ボタン */
 .adjust-table-btn {
-  width: 70%;
-}
-
-.adjust-table .adjust-area input {
-  border: 1px solid #D3D3D3;
+  width: 95%;
+  flex-shrink: 0;
 }
 
 /* モーダル */
@@ -349,4 +440,347 @@ li {
 .user_status .search_arrow {
   border-right-color: #03AAD2;
   border-bottom-color: #03AAD2;
+}
+
+/* スクール予約画面専用 */
+
+/* カードの外側 */
+.school-reserve-page {
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 0;
+  box-sizing: border-box;
+}
+
+/* 白いカード */
+.school-reserve-card {
+  width: 77%;
+  height: 100%;
+  min-height: 0;
+  background: #FFF;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  padding: 40px 3% 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 年月タイトル */
+.school-reserve-title {
+  text-align: center;
+  font-size: 20px;
+  line-height: 28px;
+  margin: 0 0 16px !important;
+  flex-shrink: 0;
+}
+
+/* カレンダーの表示領域 */
+.school-reserve-calendar {
+  flex: 1;
+  min-height: 0;
+}
+
+.school-reserve-calendar .calendar {
+  height: 100%;
+}
+
+/* カレンダーの表 */
+.school-reserve-calendar .table {
+  width: 100%;
+  height: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0 !important;
+  font-size: 14px;
+}
+
+/* 曜日欄 */
+.school-reserve-calendar thead {
+  height: 44px;
+}
+
+.school-reserve-calendar th {
+  padding: 0 !important;
+  vertical-align: middle !important;
+  border: 1px solid #DDD !important;
+}
+
+.school-reserve-calendar th:nth-child(6) {
+  color: #0000FF;
+}
+
+.school-reserve-calendar th:nth-child(7) {
+  color: #FF0000;
+}
+
+/* 日付のマス */
+.school-reserve-calendar td {
+  min-width: 0;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  text-align: center;
+  border: 1px solid #DDD !important;
+}
+
+/* 日付 */
+.school-reserve-calendar .day {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0 0 14px !important;
+}
+
+/* 受付終了 */
+.school-reserve-calendar .past-day {
+  background: #EEE;
+}
+
+.school-reserve-calendar td>p:not(.day) {
+  font-size: 14px !important;
+  color: #333;
+}
+
+/* 月の範囲外 */
+.school-reserve-calendar .day-blank {
+  background: #D3D3D3;
+}
+
+/* 予約選択欄 */
+.school-reserve-calendar select {
+  width: 65% !important;
+  height: 23px;
+  background-color: #FFF;
+  border: 1px solid #007BFF;
+  border-radius: 4px !important;
+  font-size: 14px;
+}
+
+/* 予約済みボタン */
+.school-reserve-calendar .cancel-reserve-btn {
+  width: 55% !important;
+  font-size: 14px !important;
+}
+
+/* 予約するボタン */
+.school-reserve-button {
+  text-align: right;
+  padding-top: 20px;
+  flex-shrink: 0;
+}
+
+/* スクール予約確認画面専用 */
+
+/* 日付と1部の間隔 */
+.school-confirm-calendar .day {
+  margin: 0 0 5px !important;
+  line-height: 20px;
+}
+
+/* 各部の表示領域 */
+.school-confirm-calendar .confirm-parts {
+  width: 50%;
+  margin: 0 auto;
+}
+
+/* 1部・2部・3部の配置 */
+.school-confirm-calendar .confirm-part {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  line-height: 22px;
+}
+
+/* 各部のリンク */
+.school-confirm-calendar .confirm-part a {
+  color: #03AAD2;
+  text-decoration: none;
+}
+
+/* 予約人数 */
+.school-confirm-calendar .confirm-part span {
+  color: #494949;
+}
+
+/* スクール予約者詳細画面 */
+
+/* 全体の位置 */
+.reserve-detail-page {
+  width: 75%;
+  margin: 0 auto;
+  padding-top: 90px;
+}
+
+/* 日付・部数 */
+.reserve-detail-title {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+/* 白いカード */
+.reserve-detail-card {
+  background: #FFF;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 表全体 */
+.reserve-detail-table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+  margin: 0 !important;
+  font-size: 20px;
+}
+
+/* 見出し */
+.reserve-detail-table thead th {
+  background-color: #03AAD2;
+  color: #FFF;
+  padding: 3px 0;
+  border: none;
+}
+
+/* ID列の横幅 */
+.reserve-detail-table th:first-child {
+  width: 12.5%;
+}
+
+/* 名前・場所の横幅 */
+.reserve-detail-table th:nth-child(2),
+.reserve-detail-table th:nth-child(3) {
+  width: 43.75%;
+}
+
+/* 各行の高さ */
+.reserve-detail-table td {
+  padding: 10px 0;
+  vertical-align: middle;
+  border-top: 1px solid #E5E5E5;
+}
+
+/* 奇数行：白 */
+.reserve-detail-table tbody tr:nth-child(odd) {
+  background-color: #FFF;
+}
+
+/* 偶数行：薄い水色 */
+.reserve-detail-table tbody tr:nth-child(even) {
+  background-color: #E1F3F7;
+}
+
+/* スクール枠登録画面専用 */
+
+.school-setting-calendar {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* カレンダー全体 */
+.school-setting-calendar .calendar {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 年月タイトル */
+.school-setting-calendar .calendar>p {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 0 0 16px !important;
+  flex-shrink: 0;
+}
+
+/* 表全体 */
+.school-setting-calendar .adjust-table {
+  width: 100% !important;
+  height: auto;
+  flex: 1;
+  table-layout: fixed;
+  margin: 0 !important;
+  font-size: 14px;
+}
+
+/* 曜日欄 */
+.school-setting-calendar thead {
+  height: 44px;
+}
+
+/* 日付のマス */
+.school-setting-calendar td {
+  height: auto;
+  vertical-align: middle !important;
+  padding: 0 !important;
+}
+
+/* 日付 */
+.school-setting-calendar .day {
+  position: static;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0 0 3px !important;
+}
+
+/* 1部・2部・3部 */
+.school-setting-calendar .adjust-area p {
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  line-height: 20px;
+  margin: 0 !important;
+}
+
+/* 入力欄 */
+.school-setting-calendar .adjust-area input {
+  width: 30% !important;
+  height: 17px !important;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* サイドバー */
+.sidebar {
+  width: 145px;
+  min-width: 145px;
+  height: 100vh;
+  background-color: #03AAD2;
+  padding: 4px 5px;
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.sidebar p {
+  margin: 0;
+}
+
+.sidebar p a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 35px;
+  padding: 0;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.sidebar p a img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.sidebar p a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFF;
 }
