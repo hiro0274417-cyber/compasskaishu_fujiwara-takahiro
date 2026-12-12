@@ -752,9 +752,9 @@ li {
   min-width: 145px;
   height: 100vh;
   background-color: #03AAD2;
-  padding: 4px 5px;
+  padding: 15px 5px;
   box-sizing: border-box;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   white-space: nowrap;
 }
@@ -766,8 +766,8 @@ li {
 .sidebar p a {
   display: flex;
   align-items: center;
-  gap: 5px;
-  height: 35px;
+  gap: 6px;
+  height: 38px;
   padding: 0;
   color: #FFF;
   text-decoration: none;
