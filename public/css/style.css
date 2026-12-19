@@ -27,7 +27,8 @@ li {
 .sidebar {
   width: 160px;
   min-width: 160px;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   background-color: #03AAD2;
   padding: 12px 8px;
   box-sizing: border-box;
@@ -362,9 +363,11 @@ li {
 .reserve_users_area {
   display: flex;
   flex-wrap: wrap;
-  width: 800px;
+  align-content: flex-start;
+  flex: 1;
+  min-width: 0;
   margin: 6px auto;
-  height: 80vh;
+  height: calc(100vh - 12px);
   overflow: auto;
   padding: 25px;
   background: transparent;
@@ -750,7 +753,9 @@ li {
 .sidebar {
   width: 145px;
   min-width: 145px;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
+  align-self: stretch;
   background-color: #03AAD2;
   padding: 15px 5px;
   box-sizing: border-box;
@@ -783,4 +788,100 @@ li {
 .sidebar p a:hover {
   background-color: rgba(255, 255, 255, 0.12);
   color: #FFF;
+}
+
+/* 新規登録画面 */
+.register-page {
+  min-height: 100vh;
+  background-color: #ECF1F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.register-card {
+  width: 460px;
+  max-width: 100%;
+  background: #FFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 30px 40px 25px;
+  font-size: 12px;
+}
+
+.register-card label {
+  font-size: 12px !important;
+  font-weight: bold;
+}
+
+.register-card .border-bottom {
+  border-color: #63A9E4 !important;
+  width: 100% !important;
+}
+
+.register-card input[type="text"],
+.register-card input[type="mail"],
+.register-card input[type="password"] {
+  width: 100% !important;
+  height: 25px;
+  font-size: 13px;
+}
+
+.register-card select {
+  border: none;
+  border-bottom: 1px solid #63A9E4;
+  background: #FFF;
+  font-size: 12px;
+}
+
+.register-card .register_form>.d-flex {
+  gap: 25px;
+  align-items: flex-end;
+}
+
+.register-card .register_form>.d-flex>div {
+  flex: 1;
+  min-width: 0;
+}
+
+.register-card .text-danger {
+  font-size: 12px;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.register-card .mt-5 {
+  margin-top: 15px !important;
+}
+
+.register-card .register_btn {
+  background-color: #59A8ED;
+  border-color: #59A8ED;
+  font-size: 13px;
+}
+
+/* 性別の間隔 */
+.register-card input[name="sex"] {
+  margin-left: 25px;
+  margin-right: 10px;
+}
+
+.register-card input[name="sex"]+label {
+  margin-right: 40px;
+}
+
+/* 生年月日の選択欄 */
+.register-card select {
+  width: 28%;
+}
+
+/* 役職の間隔 */
+.register-card input[name="role"]+label {
+  margin-right: 27px;
+}
+
+/* カテゴリー検索の文字色 */
+.board_area .sub_categories a {
+  color: #000;
 }

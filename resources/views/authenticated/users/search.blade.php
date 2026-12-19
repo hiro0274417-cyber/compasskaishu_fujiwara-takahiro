@@ -51,12 +51,12 @@
     </div>
     @endforeach
   </div>
-  <div class="search_area w-25 p-3 d-flex-column mt-5">
+  <div class="search_area p-3 d-flex-column mt-5" style="width:28%; flex-shrink:0;">
     <h5 class="mb-3" style="color: #607D98;">検索</h5>
     <div class="">
       <div class="mb-3">
         <input type="text" class="free_word rounded border-0 py-2 px-2"
-        style="background-color: #E5E5E5; font-size: 13px; height: 40px; width:210px;"name="keyword" placeholder="キーワードを検索" form="userSearchRequest">
+        style="background-color: #E5E5E5; font-size: 13px; height: 40px; width:100%; max-width:240px;"name="keyword" placeholder="キーワードを検索" form="userSearchRequest">
       </div>
       <div class="mb-3" style="display: flex; flex-direction: column; align-items: flex-start;">
         <label class="mb-1 small" style="color:#607D98;">カテゴリ</label>
@@ -72,7 +72,7 @@
           <option value="DESC">降順</option>
         </select>
       </div>
-      <div class="mb-5" style="width:210px;">
+      <div class="mb-5" style="width:100%; max-width:240px;">
         <p class="m-0 search_conditions small d-flex justify-content-between align-items-center border-bottom pb-2" style="color: #607D98; border-bottom-color: #999999 !important;">
             <span>検索条件の追加</span>
             <span class="search_arrow"></span>
@@ -110,10 +110,10 @@
           </div>
         </div>
       </div>
-      <div style="width:210px;">
+      <div style="width:100%; max-width:240px;">
         <input type="submit" name="search_btn" value="検索" form="userSearchRequest" class="border-0 rounded w-100 py-2" style="background-color: #03AAD2; color:#FFF;">
       </div>
-      <div class="text-center mt-4" style="width:210px;">
+      <div class="text-center mt-4" style="width:100%; max-width:240px;">
         <input type="reset" class="border-0" value="リセット" form="userSearchRequest" style="color:#03AAD2; background: transparent;" >
       </div>
 
