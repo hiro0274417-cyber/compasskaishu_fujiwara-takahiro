@@ -102,9 +102,18 @@ class PostsController extends Controller
     }
     public function mainCategoryCreate(Request $request){
         $request->validate([
-            'main_category_name' => ['required'],
+            'main_category_name' => [
+                'bail',
+                'required',
+                'string',
+                'max:100',
+                'unique:main_categories,main_category'
+            ],
         ], [
             'main_category_name.required' => 'メインカテゴリーは必ず入力してください。',
+            'main_category_name.string' => 'メインカテゴリーは文字列で入力してください。',
+            'main_category_name.max' => 'メインカテゴリーは100文字以内で入力してください。',
+            'main_category_name.unique' => '同じ名前のメインカテゴリーは登録できません。',
         ]);
 
         MainCategory::create([

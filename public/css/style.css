@@ -284,6 +284,8 @@ li {
 .detsail_post {
   font-size: 12px;
   color: #9E9E9E;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .detail_inner_head {
