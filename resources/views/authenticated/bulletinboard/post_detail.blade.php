@@ -32,7 +32,6 @@
             <span>{{ $post->user->under_name }}</span>
             さん
           </p>
-          <span class="ml-5">{{ $post->created_at }}</span>
         </div>
 
         <div class="detsail_post_title">{{ $post->post_title }}</div>
