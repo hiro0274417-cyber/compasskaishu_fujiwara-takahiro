@@ -2,8 +2,12 @@
 <div class="post_create_container d-flex">
   <div class="post_create_area m-5 px-5 py-5 " style="width: 52%;">
     <div class="">
+      @error('post_category_id')
+        <span class="error_message">{{ $message }}</span>
+      @enderror
       <p class="mb-0">カテゴリー</p>
       <select class="w-100" style="border: 1px solid #ced4da; border-radius: 4px;" form="postCreate" name="post_category_id">
+        <option value="">選択してください</option>
         @foreach($main_categories as $main_category)
         <optgroup label="{{ $main_category->main_category }}">
           @foreach($main_category->subCategories as $sub_category)
